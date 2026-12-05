@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#190c36,#641b71,#e45b9b);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#effects {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 55px 15px;
+}
+
+h1 {
+    font-size: clamp(34px,7vw,65px);
+    color: #ffe5a8;
+    text-shadow: 0 0 20px #ff77cc;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff80cf; }
+    to { text-shadow: 0 0 35px #ffd700; }
+}
+
+.subtitle {
+    font-size: 21px;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ff5caa,#ffc45c);
+    color: #40113f;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff80d0;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle,#8a267b,#190c36);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+#startScreen h1 {
+    margin-bottom: 25px;
+}
+
+#mainContent {
+    display: none;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 55px;
+    animation: fly 9s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(-10deg); }
+    100% { transform: translateY(-125vh) rotate(15deg); }
+}
+
+.cake {
+    font-size: 110px;
+    margin: 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.candle {
+    display: inline-block;
+    font-size: 35px;
+    animation: glow 1s infinite alternate;
+}
+
+.message {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border: 1px solid #ffd5ed;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    font-size: 19px;
+    line-height: 1.8;
+    box-shadow: 0 0 25px #ff5cb5;
+}
+
+#typing {
+    min-height: 65px;
+    color: #ffe3a9;
+}
+
+.gallery {
+    margin: 35px auto;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 320px;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #ffd5ed;
+    box-shadow: 0 0 25px #ff77cc;
+    margin-top: 20px;
+}
+
+.upload {
+    margin: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,.12);
+    border-radius: 15px;
+}
+
+input[type=file] {
+    max-width: 100%;
+}
+
+footer {
+    padding: 30px 10px;
+    color: #ffe3b4;
+    font-size: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.4); }
+}
+
+
+/* ✨ EXTRA MAGIC: custom cursor, sparkle trail and interactive effects */
+@media (pointer: fine) {
+  body, button, input { cursor: none; }
+}
+#magicCursor {
+  position: fixed; left: 0; top: 0; width: 22px; height: 22px;
+  border: 2px solid #ffe5a8; border-radius: 50%;
+  pointer-events: none; z-index: 9999; transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px #ff8bd4, 0 0 25px #ffd700;
+  transition: width .18s, height .18s, background .18s;
+}
+#magicCursor.hover {
+  width: 38px; height: 38px; background: rgba(255,190,225,.2);
+}
+.cursor-spark, .click-heart {
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%); animation: sparklePop .8s ease-out forwards;
+}
+.cursor-spark { color: #fff1a8; font-size: 15px; }
+.click-heart { color: #ffb5df; font-size: 23px; }
+@keyframes sparklePop {
+  0% { opacity: 1; transform: translate(-50%,-50%) scale(.5) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%,-90px) scale(1.5) rotate(35deg); }
+}
+.twinkle {
+  position: fixed; pointer-events: none; z-index: 1;
+  animation: twinkleFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #fff);
+}
+@keyframes twinkleFloat {
+  0%,100% { opacity: .25; transform: translateY(0) scale(.7) rotate(0); }
+  50% { opacity: 1; transform: translateY(-25px) scale(1.25) rotate(25deg); }
+}
+.message, .gallery img, .cake {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.message:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 25px #ff5cb5, 0 0 45px rgba(255,215,0,.25);
+}
+.gallery img:hover { transform: scale(1.04) rotate(-1deg); }
+button { position: relative; overflow: hidden; }
+button::after {
+  content: ""; position: absolute; inset: -50%;
+  background: linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55),transparent 60%);
+  transform: translateX(-120%) rotate(10deg); transition: transform .65s;
+}
+button:hover::after { transform: translateX(120%) rotate(10deg); }
+#surpriseText {
+  color: #ffe5a8; font-size: clamp(20px,4vw,30px);
+  margin: 18px auto; min-height: 38px;
+  text-shadow: 0 0 15px #ff80cf;
+}
+@media (pointer: coarse) {
+  #magicCursor { display: none; }
+}
